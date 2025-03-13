@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS RidesFact (
     date_sk integer references DateDim(date_sk),
     weather_id integer references WeatherDim(weather_id),
     vehicle_id integer references VehicleDim(vehicle_id),
-    ride_distance varchar(255),
+    ride_distance numeric(4, 2),
     ride_duration date
 
 );
