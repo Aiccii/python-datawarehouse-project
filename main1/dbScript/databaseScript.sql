@@ -1,6 +1,9 @@
 -- Create the database if it does not exist
 -- CREATE DATABASE "data4Project";
 
+
+
+
 CREATE TABLE IF NOT EXISTS UserDim (
     user_sk serial primary key,
     user_id integer,
@@ -61,7 +64,7 @@ CREATE TABLE IF NOT EXISTS RidesFact (
     weather_id integer references WeatherDim(weather_id),
     vehicle_id integer references VehicleDim(vehicle_id),
     ride_distance numeric(4, 2),
-    ride_duration date
+    ride_duration interval
 
 );
 
