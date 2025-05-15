@@ -17,6 +17,7 @@ config.read('config.ini') #Define connection properties is the config file
 cn = "default" #This is the default connection-name. Create a "default" profile in config.ini
 
 
+
 #This function can be used to set systemvariables before running code. This eliminates the need to set the variables in the os.
 def setupEnvironment():
     os.environ["PYSPARK_PYTHON"] = "python3"
