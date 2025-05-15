@@ -5,9 +5,9 @@ import os
 
 #ENVIRONMENT DIRECTORIES
 #Change to the root path of you installation directories. (ex. c:\\tools\bigdatatools\spark-3.5.2-bin-hadoop3)
-spark_home = f"/Users/Apple/KdG/Year2/Data4/bigdatatools/spark-3.5.2-bin-hadoop3" # Change to own hadoop-folder. Use double slashes when needed. You can also use os.sep instead of the double slaches.
-hadoop_home = f"/opt/homebrew/opt/hadoop/libexec" # For windows: use the hadoop folder in bigdatatools. For linux/mac: Try with provided hadoop folder in bigdatatools, if that doesn't work, download hadoop from the apache website: https://hadoop.apache.org/release/3.4.0.html
-java_home = "/Library/Java/JavaVirtualMachines/jdk-17.jdk"
+spark_home = "/Users/ionutdiaconu/bigdatatools/spark-3.5.2-bin-hadoop3"
+hadoop_home = "/opt/homebrew/opt/hadoop/libexec"
+java_home = "/Users/ionutdiaconu/Library/Java/JavaVirtualMachines/temurin-17.0.10/Contents/Home"
 #########################
 
 # DO NOT CHANGE ANYTHING BELOW THIS LINE
@@ -20,14 +20,20 @@ cn = "default" #This is the default connection-name. Create a "default" profile 
 
 #This function can be used to set systemvariables before running code. This eliminates the need to set the variables in the os.
 def setupEnvironment():
-    os.environ["PYSPARK_PYTHON"] = "python"
+    os.environ["PYSPARK_PYTHON"] = "python3"
     os.environ["SPARK_HOME"] = spark_home
     os.environ["HADOOP_HOME"] = hadoop_home
     os.environ["PYSPARK_HADOOP_VERSION"] ="3"
-    os.environ["JAVA_HOME"] = java_home + os.sep
-    pathlist = [spark_home + os.sep + "bin", hadoop_home + os.sep +  "bin", java_home + os.sep + "bin"]
-    os.environ["PATH"] += os.pathsep + os.pathsep.join(pathlist)
+    # Use system JAVA_HOME if set, otherwise use the configured one
+    if "JAVA_HOME" not in os.environ:
+        os.environ["JAVA_HOME"] = java_home
 
+    pathlist = [
+        spark_home + os.sep + "bin",
+        hadoop_home + os.sep + "bin",
+        os.environ["JAVA_HOME"] + os.sep + "bin"
+    ]
+    os.environ["PATH"] += os.pathsep + os.pathsep.join(pathlist)
 #This function can be used to list all environment variables.
 def listEnvironment():
     import os

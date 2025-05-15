@@ -1,8 +1,3 @@
--- Create the database if it does not exist
--- CREATE DATABASE "data4Project";
-
-
-
 
 CREATE TABLE IF NOT EXISTS UserDim (
     user_sk serial primary key,
