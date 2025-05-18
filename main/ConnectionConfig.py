@@ -5,9 +5,9 @@ import os
 
 #ENVIRONMENT DIRECTORIES
 #Change to the root path of you installation directories. (ex. c:\\tools\bigdatatools\spark-3.5.2-bin-hadoop3)
-spark_home = "/Users/ionutdiaconu/bigdatatools/spark-3.5.2-bin-hadoop3"
-hadoop_home = "/opt/homebrew/opt/hadoop/libexec"
-java_home = "/Users/ionutdiaconu/jdk-17.jdk/Contents/Home"
+spark_home = f"/Users/Apple/KdG/Year2/Data4/bigdatatools/spark-3.5.2-bin-hadoop3" # Change to own hadoop-folder. Use double slashes when needed. You can also use os.sep instead of the double slaches.
+hadoop_home = f"/opt/homebrew/opt/hadoop/libexec" # For windows: use the hadoop folder in bigdatatools. For linux/mac: Try with provided hadoop folder in bigdatatools, if that doesn't work, download hadoop from the apache website: https://hadoop.apache.org/release/3.4.0.html
+java_home = "/Library/Java/JavaVirtualMachines/jdk-17.jdk"
 #########################
 
 # DO NOT CHANGE ANYTHING BELOW THIS LINE
@@ -38,8 +38,7 @@ def listEnvironment():
 def startLocalCluster(appName, partitions=4):
     builder = SparkSession.builder \
         .appName(appName) \
-        .config("spark.driver.memory", "4g") \
-        .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
+   .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
         .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
         .config("spark.sql.shuffle.partitions", partitions) \
         .config("spark.executor.extraJavaOptions",
